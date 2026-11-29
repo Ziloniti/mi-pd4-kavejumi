@@ -19,9 +19,8 @@ function nedelasDiena(diena, pirmaDiena = 3) {
 }
 
 function topKavetaji(maksas) {
-  return [...maksas].sort().reverse().slice(0, 3);
+  return [...maksas].sort((a, b) => b - a).slice(0, 3);
 }
-
 function formatetEur(centi) {
   const eiro = Math.floor(centi / 100);
   const c = String(centi % 100).padStart(2, "0");
