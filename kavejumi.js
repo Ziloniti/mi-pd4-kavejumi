@@ -37,4 +37,25 @@ function kopsavilkums(maksas) {
   return `${maksas.length} kavējumi, kopā ${formatetEur(kopa)}`;
 }
 
-module.exports = { kavetasDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };
+function kavetasDarbaDienas(termins, atdots, pirmaDiena = 3, svetki = []) {
+  if (atdots <= termins) {
+    return 0;
+  }
+
+  const svetkuKopa = new Set(svetki);
+  let skaits = 0;
+
+  for (let d = termins + 1; d <= atdots; d++) {
+    if (nedelasDiena(d, pirmaDiena) === 6) {
+      continue; // svētdiena
+    }
+    if (svetkuKopa.has(d)) {
+      continue; // svētku vai cita slēgta diena
+    }
+    skaits++;
+  }
+
+  return skaits;
+}
+
+module.exports = { kavetasDienas, kavetasDarbaDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };;
